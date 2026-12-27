@@ -1,20 +1,38 @@
 # Moin Doko
 
-Doppelkopf für zwischendurch: Du spielst mit Hinnerk, Wiebke und Frauke, drei Mitspielern, die der Computer steuert. Wer noch nie Doppelkopf gespielt hat, lernt es im Lehrgang Schritt für Schritt.
+**Doppelkopf für zwischendurch, auch wenn gerade keine vierte Person da ist.**
 
-**[Jetzt spielen](https://svenhegewald.github.io/moin-doko/)**
+Hinnerk, Wiebke und Frauke sitzen schon am Tisch. Die drei steuert der Computer, du übernimmst den vierten Platz. Du kannst sofort losspielen, ohne Konto und ohne Werbung.
 
-## Das kann die App
+### [▶ Jetzt spielen](https://svenhegewald.github.io/moin-doko/)
 
-- **Lehrgang:** Zwei Teile mit Erklärungen, Fragen und Probespielen, von den ersten Karten bis zu Hochzeit und Solo
+## Noch nie Doppelkopf gespielt?
+
+Dann fang mit dem Lehrgang an. Er führt dich in zwei Teilen von den ersten Karten bis zu Hochzeit und Solo, mit kurzen Erklärungen, Fragen und Probespielen.
+
+Und wenn du im Spiel mal nicht weiterweißt, schlägt dir die App auf Wunsch eine Karte vor und erklärt, warum.
+
+## Schon lange dabei?
+
+Dann spiel nach den Regeln, die du kennst: Schweinchen, Hochzeit, Soli, Bockrunde und mehr lassen sich einstellen.
+
+## Außerdem dabei
+
 - **Drei Spielstärken:** Leicht, Mittel und Schwer
-- **Tipps:** Auf Wunsch schlägt dir die App eine Karte vor und erklärt, warum
-- **Hausregeln:** Schweinchen, Hochzeit, Soli, Bockrunde und mehr so einstellen, wie du es kennst
 - **Punktezettel und Statistik:** Die App rechnet jedes Spiel für dich ab
 - **Große Schrift und Karten:** In drei Größen einstellbar
-- **Ohne Konto und ohne Werbung:** Deine Spielstände bleiben auf deinem Gerät
 
-Die App läuft im Browser auf Handy, Tablet und Computer. Auf dem Handy kannst du sie über „Zum Startbildschirm hinzufügen“ installieren, dann geht sie auch ohne Internet.
+## Aufs Handy holen
+
+Moin Doko läuft im Browser auf Handy, Tablet und Computer. So hast du es auf dem Handy immer dabei:
+
+1. [Moin Doko](https://svenhegewald.github.io/moin-doko/) im Browser öffnen
+2. Im Menü des Browsers „Zum Startbildschirm hinzufügen“ wählen
+3. Wie jede andere App starten, auch ohne Internet
+
+## Fehler gefunden oder Idee?
+
+Spielt ihr eine Hausregel, die noch fehlt, oder hakt es irgendwo? Dann [schreib ein Issue](https://github.com/svenhegewald/moin-doko/issues).
 
 ## Patch Notes
 
