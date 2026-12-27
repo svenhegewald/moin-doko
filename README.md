@@ -22,13 +22,42 @@ Dann spiel nach den Regeln, die du kennst: Schweinchen, Hochzeit, Soli, Bockrund
 - **Punktezettel und Statistik:** Die App rechnet jedes Spiel für dich ab
 - **Große Schrift und Karten:** In drei Größen einstellbar
 
-## Aufs Handy holen
+## App installieren
 
-Moin Doko läuft im Browser auf Handy, Tablet und Computer. So hast du es auf dem Handy immer dabei:
+Moin Doko läuft im Browser auf Handy, Tablet und Computer. Du kannst es aber auch wie eine App installieren. Dann hat es ein eigenes Symbol und läuft auch ohne Internet. Einen App Store brauchst du dafür nicht.
 
-1. [Moin Doko](https://svenhegewald.github.io/moin-doko/) im Browser öffnen
-2. Im Menü des Browsers „Zum Startbildschirm hinzufügen“ wählen
-3. Wie jede andere App starten, auch ohne Internet
+Öffne zuerst [Moin Doko](https://svenhegewald.github.io/moin-doko/) im Browser. Danach geht es so weiter:
+
+### iPhone und iPad (Safari)
+
+1. Tippe auf **Teilen**, das Quadrat mit dem Pfeil nach oben. Siehst du es nicht, halte die Adresszeile gedrückt und wähle dort **Teilen**.
+2. Scrolle nach unten und tippe auf **Zum Home-Bildschirm**. Fehlt der Eintrag, tippe zuerst auf **Mehr**.
+3. Lass **Als Web-App öffnen** eingeschaltet, falls der Schalter erscheint.
+4. Tippe auf **Hinzufügen**.
+
+### Android (Chrome)
+
+1. Tippe oben rechts auf die **drei Punkte**.
+2. Tippe auf **Zum Startbildschirm hinzufügen**.
+3. Wähle **Installieren** und bestätige.
+
+### Mac (Safari, ab macOS Sonoma 14)
+
+1. Klicke in der Menüleiste auf **Ablage** und dann auf **Zum Dock hinzufügen**.
+2. Klicke auf **Hinzufügen**.
+
+### Computer mit Chrome oder Edge
+
+1. Klicke rechts in der Adresszeile auf das Symbol zum Installieren.
+2. Klicke auf **Installieren**.
+
+Siehst du das Symbol nicht, schau im Menü des Browsers nach: in Chrome unter **Streamen, speichern und teilen**, in Edge unter **Apps**.
+
+### Wenn es nicht klappt
+
+- **Der Eintrag fehlt:** Hast du den Link in WhatsApp, Instagram oder einer anderen App geöffnet? Öffne ihn dann direkt in Safari oder Chrome.
+- **Ohne Internet startet nichts:** Öffne die installierte App einmal mit Internet, danach läuft sie auch offline.
+- **Punkte und Einstellungen fehlen:** Die installierte App kann bei null anfangen, auch wenn du vorher im Browser gespielt hast. Installiere sie deshalb am besten gleich zu Beginn.
 
 ## Fehler gefunden oder Idee?
 
