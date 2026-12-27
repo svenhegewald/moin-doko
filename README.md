@@ -65,6 +65,10 @@ Spielt ihr eine Hausregel, die noch fehlt, oder hakt es irgendwo? Dann [schreib 
 
 ## Patch Notes
 
+### 1.2.6 (27. Dezember 2026)
+
+- Im Browser-Tab ist jetzt ein Anker zu sehen
+
 ### 1.2.5 (27. Dezember 2026)
 
 Erste öffentliche Version.
