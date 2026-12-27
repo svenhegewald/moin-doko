@@ -596,7 +596,7 @@ function zeigeHilfe() {
     <h3>Fünf Könige</h3><p>Wer mindestens fünf Könige hat, darf die Karten vor dem Spiel hinschmeißen. Dann gibt derselbe Geber nochmal.</p>
     <h3>Bockrunde</h3><p>Verliert Re, wird ein Solo verloren oder haben beide 120 Punkte, zählen die nächsten 4 Spiele doppelt. Am Tisch steht so lange „Bock ×2“. Erst danach kann es eine neue Bockrunde geben. Wenn ihr mit Bockrunden spielen wollt, schalte sie in den Hausregeln ein.</p>
     <p>Andere Dörfer, andere Regeln: Vieles davon kannst du in den Hausregeln ändern oder ausschalten.</p>
-    <h3>Quelle</h3><p id="quelle">Regeln, Lehrgang und Tipps bauen auf diesem Buch auf: Hermann Wahlers, „Doppelkopf“, BoD 2023.</p>`);
+    <h3>Quelle</h3><p id="quelle">Regeln, Lehrgang und Tipps bauen auf diesem Buch auf: Hermann Wahlers, „Doppelkopf: Regelwerk &amp; Spielrezeptur“, BoD 2023.</p>`);
 }
 
 function zeigeLetzten() {
