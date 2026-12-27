@@ -14,6 +14,12 @@ jobs:
           node-version: 22
       - run: ESBUILD='npx --yes esbuild@0.28.2' sh einzeldatei-bauen.sh
       - run: awk -v v="### ${GITHUB_REF_NAME#v}" '/^##/ { an = index($0 " ", v " ") == 1; next } an' README.md > notizen.md
-      - run: gh release create "$GITHUB_REF_NAME" Doppelkopf.html --title "Moin Doko ${GITHUB_REF_NAME#v}" --notes-file notizen.md
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "Moin Doko ${GITHUB_REF_NAME#v}" --notes-file notizen.md
+            gh release upload "$GITHUB_REF_NAME" Doppelkopf.html --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" Doppelkopf.html --title "Moin Doko ${GITHUB_REF_NAME#v}" --notes-file notizen.md
+          fi
         env:
           GH_TOKEN: ${{ github.token }}

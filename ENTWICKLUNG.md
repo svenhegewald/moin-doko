@@ -19,7 +19,7 @@
 
 1. In `app/` ändern, dann die Versionsnummer an drei Stellen erhöhen: `package.json`, `pwa/sw.js` und `app/index.html` (ein Test prüft, dass sie übereinstimmen). Im `README.md` die Patch Notes der Version ergänzen.
 2. Auf den Zweig `main` hochladen. GitHub prüft alles mit `npm test`, baut `pwa/` und stellt die App auf GitHub Pages online. Schlägt ein Test fehl, bleibt die alte Version online.
-3. Für eine Datei zum Weitergeben eine Marke wie `v1.2.5` setzen. GitHub baut dann `Doppelkopf.html` und legt sie mit den Patch Notes unter „Releases“ ab.
+3. Für eine Datei zum Weitergeben auf GitHub unter „Releases“ eine neue Version mit einer Marke wie `v1.2.5` anlegen. GitHub baut dann `Doppelkopf.html` und ergänzt sie samt Patch Notes.
 
 Die fertigen Dateien in `pwa/` und `Doppelkopf.html` werden gebaut und stehen deshalb nicht im Repository.
 
