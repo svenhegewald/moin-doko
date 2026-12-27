@@ -1,0 +1,10 @@
+# Wird gebaut (siehe README)
+Doppelkopf.html
+.bundle.js
+pwa/*
+!pwa/sw.js
+!pwa/manifest.webmanifest
+!pwa/icon-*.png
+
+node_modules/
+.DS_Store

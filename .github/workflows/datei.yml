@@ -1,0 +1,18 @@
+name: Einzeldatei bauen
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  datei:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: ESBUILD='npx --yes esbuild@0.28.2' sh einzeldatei-bauen.sh
+      - run: gh release create "$GITHUB_REF_NAME" Doppelkopf.html --title "Moin Doko ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

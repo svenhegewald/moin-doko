@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Moin Doko</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a3322a">
+<style>
+/* Beide Schriften liegen in der App (SIL Open Font License 1.1): Alegreya Sans, Copyright 2013 The Alegreya Sans Project Authors; Grenze Gotisch, Copyright 2020 The Grenze Gotisch Project Authors */
+@font-face{font-family:'Alegreya Sans';font-weight:400;src:url(alegreya-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:500;src:url(alegreya-sans-500.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:700;src:url(alegreya-sans-700.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:800;src:url(alegreya-sans-800.woff2) format('woff2')}
+@font-face{font-family:'Grenze Gotisch';font-weight:700;src:url(grenze-gotisch-700.woff2) format('woff2')}
+:root{--f:1;--fk:1;--g:1;color-scheme:light dark;--tuch:light-dark(#a3322a,#4a1614);--tief:light-dark(#852620,#360e0d);--hell:#fff;--gruen:light-dark(#0c5a3c,#1c7a55);--blatt:light-dark(#fffdf8,#2a1513);--tinte:light-dark(#2a1210,#fbeeea);--linie:light-dark(#e3d2cb,#5b3430);--rot:light-dark(#a3322a,#ff9c8d);--s:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--tuch);color:var(--hell);font:calc(17px*var(--f))/1.4 'Alegreya Sans',Calibri,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:700 calc(16px*var(--f))/1.1 'Alegreya Sans',Calibri,sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:var(--tief);color:var(--hell);cursor:pointer}
+button.haupt{background:var(--gruen)}
+:focus-visible{outline:3px solid #ffd982;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="start">
+<style>
+:root{--himmel:light-dark(#9fd0de,#12303c);--sonne:light-dark(#ffe9a6,#f3ecd2);--wolke:light-dark(#e6f4f7,#1d4350);--meer:light-dark(#3f93ab,#0d2530);--welle:light-dark(#2c7a93,#0a1c25);--fels:light-dark(#b8452f,#6b2519);--felsdunkel:light-dark(#8f2f20,#4b1810);--gras:light-dark(#5f9150,#2f5a35);--vogel:light-dark(#fff,#7fa3ae);--titel:light-dark(#4a1614,#fff)}
+body.start>:is(header,main,footer),body:not(.start)>#start{display:none}
+#start{grid-row:1/-1;height:100%;overflow-y:auto;display:grid;grid-template-rows:minmax(210px,1fr) auto}
+#szene{position:relative;overflow:hidden;border-bottom:7px solid var(--tief)}
+#kueste svg{position:absolute;inset:0;width:100%;height:100%}
+#runde svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,640px);height:min(66%,220px)}
+#szene h1{position:relative;text-align:center;margin:0;padding:calc(max(10px,env(safe-area-inset-top)) + 1.5vh) 12px 0;font-size:clamp(44px,min(14vw,11vh),92px);line-height:1;color:var(--titel)}
+#theke{padding:0 var(--s) max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px}
+#faecher{display:flex;justify-content:center;margin-top:-14px;height:clamp(92px,17vh,136px)}
+#faecher div{height:100%;aspect-ratio:2/3;margin:0 calc(clamp(92px,17vh,136px)*-.19);transform-origin:50% 130%}
+#faecher svg{height:100%;display:block}
+#faecher div:nth-child(1){transform:rotate(-15deg)}#faecher div:nth-child(2){transform:rotate(-5deg)}#faecher div:nth-child(3){transform:rotate(5deg)}#faecher div:nth-child(4){transform:rotate(15deg)}
+#b-profil{display:flex;align-items:center;gap:12px;background:none;padding:2px 8px;text-align:left;font-weight:500;line-height:1.25}#b-profil:hover #p-name{text-decoration:underline}#b-profil i{flex:none;width:50px;height:50px}#b-profil svg{display:block;border-radius:50%;box-shadow:0 0 0 3px var(--tief)}#b-profil b{display:block;font-size:calc(19px*var(--f))}#stand{font-size:calc(16px*var(--f))}
+#wege{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:min(400px,100%)}
+#wege button{grid-column:span 2;padding-inline:4px}#wege :is(#b-neu,#b-zettel){grid-column:span 3}#wege .haupt{grid-column:1/-1;min-height:58px;font-size:calc(22px*var(--f))}
+#impressum{margin:2px 0 0;font-size:calc(14px*var(--f));line-height:1.3;text-align:center;text-wrap:balance}
+@media(max-height:480px){#start{grid-template-rows:minmax(130px,1fr) auto}#faecher{display:none}#wege{display:flex;flex-wrap:wrap;width:min(680px,100%)}#wege button{flex:1}#wege .haupt{flex:1 0 100%}#theke{padding-bottom:12px}}
+</style>
+<section id="start" aria-label="Startbildschirm">
+  <div id="szene"><div id="kueste"></div><div id="runde"></div><h1>Moin Doko</h1><button id="b-schrift" aria-label="Größe von Schrift und Karten ändern"><span aria-hidden="true"><small>A</small>A</span></button></div>
+  <div id="theke"><div id="faecher" aria-hidden="true"></div><button id="b-profil"><i></i><span><b id="p-name">Wie heißt du?</b><span id="stand"></span></span></button>
+    <div id="wege"><button class="haupt" id="b-los">Spielen</button><button id="b-neu" hidden>Neue Runde</button><button id="b-zettel" hidden>Punkte und Statistik</button><button id="b-haus">Hausregeln</button><button id="b-gehts">Spielregeln</button><button id="b-uebung">Lehrgang</button></div>
+    <p id="impressum">Moin Doko 1.2.4 · Sven Hegewald · © 2026</p></div>
+</section>
+<style>
+header{display:flex;align-items:center;gap:6px;padding:max(6px,env(safe-area-inset-top)) var(--s) 6px;background:var(--tief)}
+h1{font:700 calc(32px*var(--f))/1 'Grenze Gotisch','Alegreya Sans',serif;margin:0 auto 0 0}
+header button{background:transparent;padding:8px 10px}
+header button:hover{background:var(--tuch)}
+header #b-menue{display:flex;align-items:center;gap:7px;padding:8px 14px 8px 10px;margin-right:8px;background:var(--hell);color:#7c1f19}header #b-menue:hover{background:#ffe9d9}#b-menue svg{width:22px}
+@media(max-width:520px){header{gap:2px}header button{padding:8px 7px}header h1{display:none}header #b-menue{margin-right:auto}}
+</style>
+<header><button id="b-menue" title="Zum Startbildschirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M6 10v10h12V10M10 20v-6h4v6"/></svg>Start</button><h1>Moin Doko</h1><button id="b-punkte">Punkte</button><button id="b-spick">Spickzettel</button><button id="b-regeln">Regeln</button><button id="b-schrift2" aria-label="Größe von Schrift und Karten ändern"><span aria-hidden="true"><small>A</small>A</span></button></header>
+
+<style>
+main{display:grid;grid-template:"l o r" auto "m m m" minmax(0,1fr) / 1fr 1fr 1fr;width:100%;max-width:1100px;margin:auto;height:100%;max-height:680px;padding:8px var(--s) 0;gap:4px}
+.sitz{display:grid;justify-items:center;align-content:center;text-align:center;line-height:1.2;font-size:calc(15px*var(--f))}
+.sitz svg{width:clamp(48px,9vh,96px);display:block;border-radius:50%;box-shadow:0 0 0 3px var(--tief)}
+.sitz.dran svg{box-shadow:0 0 0 4px #ffd982}
+.sitz b{font-size:calc(17px*var(--f));margin-top:4px}
+#s1{grid-area:l}#s2{grid-area:o}#s3{grid-area:r}
+.team{display:inline-block;border-radius:5px;padding:0 6px;font-weight:700;background:var(--hell);color:#7c1f19}
+.marke{display:inline-block;border-radius:5px;padding:0 6px;font-weight:700;font-size:calc(15px*var(--f));background:#ffd982;color:#4a1614}
+.team.re{background:#0c5a3c;color:#fff}
+#mitte{grid-area:m;position:relative;min-height:150px;container-type:size}
+#stich{position:absolute;inset:0;--k:min(calc(116px*var(--g)),37cqh,30cqw)}
+#stich .karte{position:absolute;left:50%;top:50%;width:var(--k);margin:calc(var(--k)*-.75) 0 0 calc(var(--k)*-.5);transform:translate(var(--x),var(--y)) rotate(var(--d));animation:rein .22s ease-out}
+#stich .p0{--x:0px;--y:36%;--d:1deg}#stich .p1{--x:-92%;--y:0px;--d:-4deg}#stich .p2{--x:0px;--y:-36%;--d:-2deg}#stich .p3{--x:92%;--y:0px;--d:4deg}
+@keyframes rein{from{opacity:0;transform:translate(calc(var(--x)*1.8),calc(var(--y)*1.8)) rotate(0)}}
+.sym{width:17px;height:17px;vertical-align:-2px}
+#banner{position:fixed;z-index:5;left:50%;top:calc(max(6px,env(safe-area-inset-top)) + 58px);transform:translateX(-50%);width:min(400px,calc(100vw - 20px));display:grid;gap:6px;pointer-events:none}
+#banner div{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#ffd982;color:#4a1614;box-shadow:0 6px 0 #0000002e;line-height:1.25;animation:plopp .3s cubic-bezier(.2,1.5,.5,1)}
+#banner .fuchsOffen{background:#fffdf8}
+#banner span b{display:block;font:700 calc(25px*var(--f))/1.1 'Grenze Gotisch','Alegreya Sans',serif}
+#banner i{flex:none;width:52px;font-style:normal;text-align:center}#banner i svg{display:block;width:100%}#banner i:has(rect) svg{width:38px;margin:auto}#banner .bock{background:#fffdf8}#banner i b{font-size:calc(25px*var(--f))}
+@media(min-width:680px){#banner{top:8px}}
+@keyframes plopp{from{opacity:0;transform:translateY(-14px) scale(.85)}}
+#bock{position:absolute;left:0;top:0;padding:2px 9px;border-radius:6px;background:#ffd982;color:#4a1614;font-size:calc(14px*var(--f));line-height:1.2;max-width:104px}#bock b{display:block;font-size:calc(16px*var(--f))}
+.bocksatz{margin:12px 0 0;font-weight:700;color:var(--rot)}
+.karte svg{display:block;width:100%;filter:none}
+#stich .sieg svg{border-radius:7%;box-shadow:0 0 0 4px #ffd982}
+@media(min-width:680px){main{grid-template:". o ." auto "l m r" minmax(0,1fr) / 150px 1fr 150px}#s2{grid-auto-flow:column;gap:0 12px;text-align:left;justify-items:start;justify-content:center}#s2 svg{grid-row:span 3}}
+</style>
+<main>
+  <section class="sitz" id="s1"></section><section class="sitz" id="s2"></section><section class="sitz" id="s3"></section>
+  <section id="mitte" aria-label="Stich"><div id="stich"></div><span id="bock" hidden></span></section>
+</main>
+<div id="banner" role="status" aria-live="polite"></div>
+
+<style>
+footer{padding:4px var(--s) max(10px,env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
+#zeile{display:flex;gap:6px 10px;align-items:center;justify-content:center;width:100%;max-width:1000px}
+#meldung{flex:1;font-size:calc(17px*var(--f));line-height:1.25;font-weight:500;min-height:64px;display:grid;align-content:center}
+#meldung .ich{display:inline-block;width:26px;height:26px;margin:0 7px 0 2px;vertical-align:-7px}#meldung .ich svg{display:block;border-radius:50%;box-shadow:0 0 0 2px var(--tief)}#meldung .ich.dran svg{box-shadow:0 0 0 3px #ffd982}#meldung .name{margin-right:4px}
+@media(max-width:560px){#meldung .name{display:none}}
+#zeile.frage{flex-wrap:wrap}#zeile.frage #meldung{flex-basis:100%;min-height:0}
+#zeile button{min-height:44px;padding:8px 12px}
+@media(min-width:561px){select{max-width:52%}}
+@media(max-width:560px){#zeile.klopf #b-letzter,#b-letzter:disabled,#zeile.mit-tipp :is(#b-letzter,#b-tipp){display:none}#zeile.mit-tipp #meldung>span{display:none}#mitte{min-height:92px}label.wahl:has(select){flex-wrap:wrap;gap:4px 12px}label.wahl:has(select[data-r]) span{flex-basis:100%}select{max-width:100%}}
+.uebung #meldung>b{display:block;padding:8px 12px;border-radius:12px;background:var(--blatt);color:var(--tinte);font-weight:500;font-size:calc(16px*var(--f));line-height:1.25}.uebung #meldung>span{display:none}.uebung #meldung{max-width:680px}.uebung #zeile{position:relative}.uebung #meldung u{display:inline-block;width:92px;height:30px;vertical-align:middle}.uebung #b-weiter,.uebung.denken #b-tipp{position:absolute;right:max(8px,calc(50% - 332px));bottom:7px;min-height:32px;padding:4px 12px;border-radius:9px}
+@media(max-height:600px) and (max-width:679px){.uebung #hand{max-width:46vh}}@media(max-height:480px) and (min-width:680px){.uebung #mitte{min-height:92px}.uebung .sitz svg{width:38px}.uebung #hand{height:22vh}}.zeig{outline:4px solid #ffd982;outline-offset:3px;border-radius:10px}
+.uebung #zeile :is(#b-klopfen,#b-tipp,#b-still){min-width:min(220px,60vw)}
+.uebung.denken #zeile #b-tipp{min-width:0}
+#hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%;max-width:min(380px,54vh)}
+#hand button{padding:0;background:none;min-height:0;border-radius:7%;transition:transform .12s}
+#hand button.zu svg{filter:brightness(.68)}
+#hand button.tipp svg{border-radius:7%;box-shadow:0 0 0 4px #ffd982}
+@media(hover:hover){#hand.aktiv button:not(.zu):hover{transform:translateY(-8px)}}
+@media(min-width:680px){#hand{display:flex;justify-content:center;max-width:1000px;gap:0;height:min(168px,24vh)}#hand button{flex:0 1 calc(min(168px,24vh)*.667 + 4px);margin:0 2px}#hand button svg{height:100%;max-width:100%;display:block}}
+</style>
+<footer>
+  <div id="zeile"><div id="meldung" role="status" aria-live="polite"></div>
+    <button class="haupt" id="b-hz" hidden>Hochzeit ansagen</button><button id="b-still" hidden>Stille Hochzeit</button>
+    <button class="haupt" id="b-weiter" hidden>Abrechnung</button>
+    <button class="haupt" id="b-klopfen" hidden>Klopfen</button><button id="b-letzter" disabled>Letzter Stich</button><button id="b-tipp">Tipp</button></div>
+  <div id="hand" role="group" aria-label="Deine Karten"></div>
+</footer>
+
+<style>
+button:disabled{opacity:.45;cursor:default}
+dialog{border:0;border-radius:14px;padding:20px 20px 0;width:min(calc(560px*var(--fk)),calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--blatt);color:var(--tinte);overflow-y:auto}
+dialog::backdrop{background:#1a0605b3}
+dialog h2{font:700 calc(34px*var(--fk))/1.05 'Grenze Gotisch','Alegreya Sans',serif;margin:0 0 10px}
+dialog h3{margin:18px 0 4px;font-size:calc(18px*var(--f))}
+dialog p{margin:0 0 10px}
+dialog table{width:100%;border-collapse:collapse;font-size:calc(16px*var(--f))}
+dialog td,dialog th{padding:6px 4px;border-top:1px solid var(--linie);text-align:right;font-variant-numeric:tabular-nums}
+dialog td:first-child,dialog th:first-child{text-align:left}
+dialog tr.sum td{border-top:2px solid var(--tinte);font-weight:800}
+.fuss{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;margin:16px -20px 0;padding:12px 20px 16px;background:var(--blatt);border-top:1px solid var(--linie)}@media(max-width:560px){.fuss button{flex:1 1 auto}}.fuss button{color:#fff;background:#852620}.fuss button.haupt{background:var(--gruen)}
+.balken{display:flex;height:40px;border-radius:8px;overflow:hidden;font-weight:800;color:#fff;margin:6px 0 12px}
+.balken div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}.balken div:first-child{background:#0c5a3c}.balken div:last-child{background:#a3322a;flex:1;justify-content:flex-end}
+label.wahl{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 0;border-top:1px solid var(--linie)}
+label.wahl span{flex:1}label.wahl small{display:block;font-size:calc(15px*var(--f));opacity:.8}
+input[type=checkbox]{width:26px;height:26px;accent-color:#0c5a3c;flex:none}
+select{font:500 calc(16px*var(--f)) 'Alegreya Sans',sans-serif;min-height:44px;padding:6px;border-radius:8px;border:1px solid var(--linie);background:var(--blatt);color:var(--tinte)}
+.reihe{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin:8px 0}
+@media(max-width:520px){.reihe{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chips button{background:transparent;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--linie);padding:8px 12px}.chips button[aria-pressed=true]{background:var(--gruen);color:#fff;box-shadow:none}
+.reiter{flex-wrap:nowrap}.reiter button{flex:1;padding:8px 4px;font-size:calc(15px*var(--f))}
+.feld{display:block;font-weight:700;margin-bottom:4px}input[type=text]{font:500 calc(18px*var(--f)) 'Alegreya Sans',sans-serif;width:100%;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid var(--linie);background:var(--blatt);color:var(--tinte)}
+button[aria-disabled=true]{opacity:.5}#p-fehlt{flex:1 0 100%;margin:0;font-weight:700;color:var(--rot)}#p-fehlt:empty{display:none}
+.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.stufen button{background:transparent;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--linie);padding:8px 4px}.stufen button[aria-pressed=true]{background:var(--gruen);color:#fff;box-shadow:none}#p-stufentext{margin:6px 0 0;font-size:calc(15px*var(--f));min-height:21px}
+.figuren{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:4px}.figuren button{display:grid;justify-items:center;gap:6px;padding:10px 2px;background:transparent;color:var(--tinte);font-size:calc(14px*var(--f));box-shadow:inset 0 0 0 1.5px var(--linie)}.figuren button *{pointer-events:none}.figuren svg{width:68px;display:block}.figuren button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--gruen)}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:4px}.zahlen b{display:block;font:700 calc(32px*var(--f))/1.1 'Alegreya Sans',sans-serif;color:var(--rot);white-space:nowrap}
+.urteil{margin-top:12px}dialog th{max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}dialog tfoot td{position:sticky;bottom:0;background:var(--blatt)}@media(max-width:520px){dialog th{font-size:calc(14px*var(--f));padding-inline:2px}}
+.trumpf svg{border-radius:7%;box-shadow:0 0 0 3px var(--gruen)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}dialog td.li{text-align:left}
+.reihe.fuenf{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;font-size:calc(15px*var(--f))}
+.vier .sieg{font-weight:800}.vier .sieg svg{border-radius:7%;box-shadow:0 0 0 4px var(--gruen)}.vier svg{margin-bottom:6px}
+.scroll{max-height:45vh;overflow:auto}
+h2:has(+#kunde){font-size:calc(26px*var(--f));margin-bottom:4px}@media(max-width:560px){h2:has(+#kunde)~p:not(.wo){font-size:calc(16px*var(--f));line-height:1.3}}
+.schule{display:grid;gap:12px}.schule section{display:grid;gap:6px}.schule section>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}.schule button *{pointer-events:none}.schule section>div button{background:transparent;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--linie);padding:8px 4px;font-size:calc(15px*var(--f));line-height:1.15}.lektion{display:flex;align-items:center;gap:12px;text-align:left;font-weight:500;padding:9px 12px;background:light-dark(#f6e9e1,#3a201d);color:var(--tinte);font-size:calc(15px*var(--f));line-height:1.2}.lektion i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--rot);color:var(--blatt);font:700 calc(19px*var(--f))/1 'Alegreya Sans',sans-serif}.lektion.fertig i{background:var(--gruen);color:#fff}.lektion b{display:block;font-size:calc(18px*var(--f));line-height:1.3}
+.paare .drei{gap:6px}.paare .braut{align-items:center}.paare .braut>.k{width:44px}.lektion b{white-space:normal}.paare .frag{background:#8a6d63!important}.dreifach{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.dreifach>div{display:grid;justify-items:center;padding:8px 2px;border-radius:10px;background:var(--blatt);font-size:calc(15px*var(--f))}.dreifach svg{width:46px;border-radius:50%}.dreifach strong{font-size:calc(26px*var(--f));line-height:1.2;color:var(--gruen)}.dreifach .minus{color:var(--rot)}.leiter p{font-size:calc(16px*var(--f))}.leiter.solo .k{width:44px}.leiter .nix{font-size:calc(20px*var(--f));font-weight:700}
+.zehn{display:grid;grid-template-columns:repeat(5,minmax(0,calc(46px*var(--g))));gap:5px;justify-content:center;margin-bottom:10px}.wahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wahlen button{padding:6px 1px;font-size:calc(14px*var(--f));background:var(--blatt);color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--linie)}.wahlen .sieg{box-shadow:inset 0 0 0 3px var(--gruen)}.wahlen .falsch{box-shadow:inset 0 0 0 3px var(--rot)}.extras.regeln strong{font-size:calc(17px*var(--f))}
+.bediene{display:grid;gap:7px}.bediene>*{display:flex;align-items:center;gap:6px}.bediene>p b:first-child{width:88px}.bediene .k{flex:none;width:36px}.bediene>div>.k:first-child{margin-left:10px}.bediene em{width:28px;text-align:center;font-size:calc(24px*var(--f))}.bediene>div>b{margin-left:auto;font-size:calc(17px*var(--f))}
+.weg{position:absolute;right:6px;top:10px;min-height:40px;width:40px;padding:0;background:transparent;color:var(--tinte);font-size:calc(28px*var(--f));line-height:1}h2:has(+#kunde){padding-right:26px}
+.wo{font-size:calc(15px*var(--f));opacity:.8;margin:0 0 4px!important}.fortschritt{height:5px;border-radius:3px;background:var(--linie);margin-bottom:12px;overflow:hidden}.fortschritt i{display:block;height:100%;background:var(--gruen)}
+.tafel{padding:12px;border-radius:12px;background:light-dark(#f6e9e1,#3a201d);margin-bottom:12px}.tafel p{margin:0;font-size:calc(15px*var(--f));line-height:1.25}.tafel .k svg{display:block;width:100%}.tafel .sieg svg{border-radius:7%;box-shadow:0 0 0 3px var(--gruen)}.tafel .aus svg{filter:brightness(.6)}.tafel em{font-style:normal;font-weight:700}
+.paare{display:grid;gap:6px;justify-items:center}.paare>div{display:flex;gap:10px;width:100%;justify-content:center}.kopf{flex:0 1 150px;position:relative;display:grid;justify-items:center;padding:8px 4px 6px;border-radius:10px;background:var(--blatt);line-height:1.2}.kopf>svg{width:56px;border-radius:50%}.kopf .k{position:absolute;right:6px;top:6px;width:32px;transform:rotate(8deg)}.kopf i{font-style:normal;font-weight:700;border-radius:5px;padding:0 8px;color:#fff;background:#0c5a3c}.kopf.kontra i{background:#a3322a}
+.werte{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:calc(360px*var(--g));margin:auto}.werte b{display:block;text-align:center;font-size:calc(24px*var(--f));line-height:1.3}.waage{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;color:#fff;border-radius:8px;overflow:hidden}.waage span{padding:7px 10px;background:#0c5a3c;line-height:1.2}.waage span+span{background:#a3322a;text-align:right}.waage b{display:block;font-size:calc(18px*var(--f))}
+.leiter{display:grid;gap:7px}.leiter>div{display:flex;align-items:center;gap:5px}.leiter>div>b{flex:none;width:20px;font-size:calc(19px*var(--f))}.leiter .k{flex:none;width:clamp(34px,10.5vw,46px)}.leiter span{margin-left:5px;font-size:calc(15px*var(--f));line-height:1.15;font-weight:700}
+.leiter em{font-size:calc(20px*var(--f));line-height:1;margin:0 -2px}.leiter>div{gap:3px}.fehl{display:grid;gap:8px;justify-content:center}.fehl>div{display:flex;align-items:center;gap:10px}.fehl .k{width:50px}.fehl em{font-size:calc(26px*var(--f))}.fehl .sym{width:28px;height:28px}
+.kreis{display:grid;grid-template:". o ." "l m r" ". u ."/calc(60px*var(--fk)) calc(70px*var(--fk)) calc(60px*var(--fk));justify-content:center;align-items:center;gap:4px 8px}.kreis .k{position:relative;width:calc(50px*var(--fk));margin:auto}.kreis .k b{position:absolute;left:-10px;top:-6px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--rot);color:var(--blatt);font-size:calc(15px*var(--f))}.oben{grid-area:o}.links{grid-area:l}.mitte{grid-area:m;text-align:center;font-size:calc(42px*var(--f));line-height:1}.rechts{grid-area:r}.unten{grid-area:u}
+.bed{display:flex;align-items:center;gap:6px;margin-bottom:8px}.bed span{flex:none;width:86px;font-weight:700;font-size:calc(15px*var(--f))}.bed .k{width:min(calc(46px*var(--g)),calc((100% - 122px)/5))}.wege{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wege span{padding:8px;border-radius:8px;background:var(--blatt);font-size:calc(15px*var(--f));line-height:1.2}.wege b{display:block;margin-bottom:2px}
+.fall{display:flex;gap:12px;align-items:center}.fall+.fall{margin-top:10px;padding-top:10px;border-top:1px solid var(--linie)}.vierer{flex:none;display:grid;grid-template-columns:repeat(4,36px);gap:6px}@media(max-width:560px){.fall{display:grid;gap:5px}.bed{flex-wrap:wrap}.bed span{width:100%}.bed .k{width:min(calc(46px*var(--g)),calc((100% - 26px)/5))}.bed:first-child span{width:auto}.bed:first-child{margin-bottom:2px}.wege span{padding:6px 8px;font-size:calc(14px*var(--f))}}
+.stufenbild{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-items:end;height:170px;margin-top:8px}.stufenbild div{display:grid;align-content:end;text-align:center}.stufenbild b{display:grid;place-items:center;height:calc(14px + var(--n)*22px);border-radius:7px 7px 0 0;background:#0c5a3c;color:#fff;font-size:calc(19px*var(--f))}.stufenbild span{font-size:calc(14px*var(--f));line-height:1.15;padding-top:4px;min-height:36px}
+.extras{display:grid;gap:9px}.extras>div{display:flex;align-items:center;gap:12px}.extras>div>:first-child{flex:none;width:44px}.extras strong{display:grid;place-items:center;height:44px;border-radius:50%;background:var(--rot);color:var(--blatt);font-size:calc(18px*var(--f))}.extras>div>.k{width:36px;margin:0 4px}.extras p b{display:block;font-size:calc(17px*var(--f))}
+.dlg-knopf,.tafel button.k{padding:0;min-height:0;background:none;border-radius:7%}.tafel button.k *{pointer-events:none}
+.vierer.gross{grid-template-columns:repeat(4,minmax(0,calc(62px*var(--g))));gap:10px;justify-content:center}.tafel .falsch svg{border-radius:7%;box-shadow:0 0 0 3px var(--rot)}.tafel .gold svg{border-radius:7%;box-shadow:0 0 0 3px #f0b429}.tafel .mal{text-align:center;margin-top:9px;font-size:calc(17px*var(--f))}.gelb{border-bottom:3px solid #f0b429}
+.tafel .antwort{margin-top:10px;min-height:60px;font-size:calc(16px*var(--f));font-weight:700}.bed.eins{flex-wrap:nowrap!important}.bed.eins span{width:auto!important}.wege .k{width:calc(40px*var(--g));margin:4px 0 5px}
+.zeichen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.zeichen div{padding:12px 2px 8px;border-radius:10px;background:#fffdf8;color:#2a1210}.zeichen .sym{display:block;width:44px;height:44px;margin:0 auto 6px}
+.werte.namen b{font-size:calc(15px*var(--f))}.alle{display:grid;grid-template-columns:repeat(5,minmax(0,calc(38px*var(--g))));gap:5px 9px;justify-content:center}
+.runde3{display:flex;justify-content:center;gap:22px;margin:0 0 12px}.runde3 span{display:grid;justify-items:center;font-size:calc(15px*var(--f))}.runde3 svg{width:52px;border-radius:50%}
+/* Schriftgröße */
+.antwort{scroll-margin-bottom:96px}
+#b-schrift{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:46px;height:44px;padding:0;background:var(--hell);color:#7c1f19}:is(#b-schrift,#b-schrift2) span{font-size:23px;line-height:1;pointer-events:none}:is(#b-schrift,#b-schrift2) small{font-size:15px;margin-right:1px}
+body:not(.uebung) #b-schrift2{display:none}@media(min-width:680px){body:not(.start) #b-schrift2{display:block}}
+.schrift button{display:grid;gap:3px;justify-items:center;align-content:end;padding:8px 2px}.schrift button *{pointer-events:none}.schrift b{font-size:19px;line-height:1}.schrift button:nth-child(2) b{font-size:26px}.schrift button:nth-child(3) b{font-size:33px}
+#wege,header,.fuss,.tafel:not(.frage),.sitz,.wahlen,.stich,.stufen,.figuren,.schule section>div{--f:var(--fk)}
+.allein,.stufenbild,.leiter span,.bediene{--f:1!important}.gross .zwei:has(label){grid-template-columns:1fr}
+@media(max-width:679px){.gross:not(.uebung) #zeile{flex-wrap:wrap}.gross:not(.uebung) #meldung{flex-basis:100%}}
+@media(max-width:679px) and (max-height:760px){.gross #zeile{--f:var(--fk)}.gross .sitz svg{width:38px}.gross:not(.uebung) #zeile button{min-height:40px;padding:6px 10px}.gross #meldung{min-height:0}.gross.uebung #meldung>b{padding:6px 10px;line-height:1.18}}
+@media(max-width:520px){.gross header{font-size:0}.gross header #b-menue{padding:8px 11px;gap:0;font-size:0}}
+/* Größere Karten: Auf der Hand überlappen sie, damit sie trotzdem in die Breite passen */
+.gross .leiter .k{width:min(calc(46px*var(--g)),12.5vw)}.gross .leiter.solo .k{width:min(calc(44px*var(--g)),10.8vw)}.gross .leiter>div{flex-wrap:wrap}.gross .leiter.solo>div{flex-wrap:nowrap}.gross .fehl .k{width:min(calc(50px*var(--g)),14.5vw)}
+@media(max-width:520px){.gross .rang,.gross .reihe{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gross footer{container-type:inline-size}
+/* Der Stich liegt dann als Reihe statt über Kreuz: links Hinnerk, dann Wiebke (höher), du (tiefer) und Frauke. So werden die Karten viel größer */
+.gross #stich{--e:calc((1.32 - .6*var(--g))*100%);--k:min(calc(130px*var(--g)),58cqh,calc(99cqw/(4.96 - 1.8*var(--g))))}.gross #stich .p1{--x:calc(var(--e)*-1.5);z-index:1}.gross #stich .p2{--x:calc(var(--e)*-.5);--y:-6%;z-index:2}.gross #stich .p0{--x:calc(var(--e)*.5);--y:6%;z-index:3}.gross #stich .p3{--x:calc(var(--e)*1.5);z-index:4}
+@media(max-width:679px){.gross .sitz svg{width:44px}}
+@media(max-width:679px){.gross #hand{--w:min(calc((min(100cqw,380px,54vh) - 20px)/5*var(--g)),15.5vh);max-width:min(100cqw,calc(var(--w)*5 + 20px));grid-template-columns:repeat(4,minmax(0,1fr)) var(--w);gap:0}.gross #hand button{width:var(--w)}.gross #hand button:nth-child(n+6){margin-top:calc(var(--w)*-.42)}}
+@media(min-width:680px){.gross #hand{--h:min(calc(168px*var(--g)),calc(24vh*(var(--g)*.7 + .3)));--w:calc(var(--h)*.667);height:var(--h);max-width:100cqw}.gross #hand button{flex:0 0 var(--w);margin:0}.gross #hand button+button{margin-left:min(4px,calc((100cqw - var(--n)*var(--w))/max(1,var(--n) - 1)))}}
+.gross #hand button{position:relative;z-index:0}.gross #hand button.tipp{transform:translateY(-8px)}
+@media(max-width:679px) and (max-height:700px){.gross #hand{--w:min(calc((min(100cqw,380px,54vh) - 20px)/5*var(--g)),13vh)}.gross #hand button:nth-child(n+6){margin-top:calc(var(--w)*-.6)}.gross #hand button.tipp{transform:translateY(-3px)}.gross footer{gap:5px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.gross main{padding-top:4px;gap:0}.gross .sitz{line-height:1.1;align-content:start}.gross .sitz svg{width:32px}.gross .sitz b{font-size:16px;white-space:nowrap;margin-top:2px}.gross:not(.uebung) #zeile{--f:1.1}.gross #mitte{min-height:70px}}
+/* Handy im Querformat: Am Tisch ist kein Platz für mehr */
+@media(max-height:480px){.gross :is(main,footer){--f:1;--fk:1;--g:1}.gross #hand button.tipp{transform:none}}
+@media(max-height:480px) and (min-width:560px){header{padding-block:3px}header button{min-height:36px;padding-block:4px}header h1{font-size:26px}
+body:not(.start) main{grid-template:"l o m r" minmax(0,1fr) / 112px 112px minmax(0,1fr) 112px;padding-top:4px;gap:4px}body:not(.start) .sitz{grid-auto-flow:row;justify-items:center;justify-content:center;text-align:center;align-content:center;line-height:1.1;gap:0}body:not(.start) .sitz svg{width:36px;grid-row:auto}body:not(.start) #mitte{min-height:0}
+#meldung{min-height:40px}footer{gap:5px;padding-block:2px max(6px,env(safe-area-inset-bottom))}#zeile,.gross:not(.uebung) #zeile{flex-wrap:nowrap}.uebung #zeile.frage{flex-wrap:wrap}#zeile.frage:not(.uebung *) #meldung,.gross:not(.uebung) #meldung{flex-basis:0}#zeile button{min-height:38px;white-space:nowrap}
+body:not(.start) #hand{display:flex;justify-content:center;max-width:none;gap:0;height:24vh}body:not(.start) #hand button:nth-child(n){flex:0 1 calc(24vh*.667 + 4px);width:auto;margin:0 2px}#hand button svg{height:100%;max-width:100%;display:block}body:not(.start) #s2{grid-auto-flow:row;justify-items:center;text-align:center;gap:0}body:not(.start) #s2 svg{grid-row:auto}}
+/* Lehrgang: Stiche, Spickzettel und Antworten */
+.inhalt{padding:2px 0;min-height:0;background:none;color:var(--tinte);font-size:calc(15px*var(--f));font-weight:500;text-align:left}.inhalt u{white-space:nowrap;font-weight:700}.inhalt *,.orte button *{pointer-events:none}
+.orte{display:grid;gap:5px}.orte button{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 10px;text-align:left;font-size:calc(16px*var(--f));font-weight:500;line-height:1.2;background:light-dark(#f6e9e1,#3a201d);color:var(--tinte)}.orte i{flex:none;width:24px;text-align:center;font-style:normal;font-weight:800}.orte .hier{box-shadow:inset 0 0 0 2.5px var(--gruen);font-weight:800}
+.fuss:has([data-uebung]) button,.fuss:has([data-uebung-los]) button{padding-inline:8px}
+.stich{display:grid;grid-template-columns:repeat(4,minmax(0,calc(62px*var(--g))));gap:10px;justify-content:center}.stich.n1,.stich.n2,.stich.n3{margin-bottom:8px}.stich.n1{grid-template-columns:calc(52px*var(--g))}.stich.n2{grid-template-columns:repeat(2,calc(52px*var(--g)))}.stich.n3{grid-template-columns:repeat(3,calc(52px*var(--g)))}.stich b,.summe .k b{display:block;text-align:center;font-size:calc(14px*var(--f));line-height:1.35;margin:2px -4px 0;color:var(--tinte)}.summe .k b{font-size:calc(20px*var(--f))}
+.stich.legt .k{animation:legen .3s backwards;animation-delay:calc(var(--i)*.4s)}@keyframes legen{from{opacity:0;transform:translateY(-14px)}}@media(prefers-reduced-motion:reduce){.stich.legt .k{animation:none}}
+.halb .stich{grid-template-columns:repeat(2,calc(62px*var(--g)))}.vierer.gross.zwei{grid-template-columns:repeat(2,calc(62px*var(--g)))}.tafel .deine{text-align:center;font-weight:700;margin:2px 0 5px}.zehn.vier-breit{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,calc(46px*var(--g)))}.bed em.gross{font-size:calc(26px*var(--f));margin-left:4px}
+.wahlen{grid-template-columns:repeat(var(--n,3),1fr)}.wahlen.lang,.wahlen.reihen{grid-template-columns:1fr}.wahlen.lang button{padding:8px 6px;font-size:calc(15px*var(--f))}.wahlen.reihen button{padding:5px}.wahlen.reihen span{display:grid;grid-template-columns:repeat(4,calc(38px*var(--g)));gap:8px;justify-content:center;pointer-events:none}
+.drilling{display:flex;gap:18px;justify-content:center;align-items:center}.drilling>*{width:calc(70px*var(--fk))}.drilling strong{display:grid;place-items:center;height:calc(70px*var(--fk));border-radius:50%;background:var(--rot);color:var(--blatt);font-size:calc(24px*var(--f))}
+.rang{display:grid;grid-template-columns:repeat(7,minmax(0,calc(44px*var(--g))));gap:5px}.rang svg{display:block;width:100%}.spick h3{margin:8px 0 6px}.spick p{margin:0 0 8px}.danach{margin-top:10px}.danach p{margin-bottom:8px}table.eng td{padding-block:4px}
+.allein{display:grid;grid-template-columns:1fr auto 1fr 1fr 1fr;gap:5px;align-items:center}.allein em{font-size:calc(14px*var(--f))}.allein .kopf{padding:8px 0 6px;font-size:calc(14px*var(--f))}.allein .kopf>svg{width:min(46px,90%)}.allein .kopf i{padding:0 5px;font-size:calc(13px*var(--f))}
+.wahlen.reihen button svg{box-shadow:none!important}.wahlen button{line-height:1.15}
+@media(max-height:700px){h2:has(+#kunde)~.tafel{padding:9px 10px;margin-bottom:9px}h2:has(+#kunde)~p{margin-bottom:9px}h2:has(+#kunde)~.fuss{margin-top:10px;padding:9px 20px 11px}.bediene{gap:4px}.bediene .k{width:33px}.wahlen.lang{gap:5px}.wahlen.lang button{padding:5px 6px;min-height:36px}.tafel .antwort{margin-top:7px}.leiter.solo .k{width:38px}.leiter{gap:5px}.platz{line-height:1.2}table.eng{font-size:calc(15px*var(--f))}table.eng td{padding-block:1px}}
+.fuss:has([data-spicken]) button{padding-inline:8px}.schule section>.drei-spiele{grid-template-columns:repeat(3,1fr)}
+.tisch{display:grid;grid-template:"o o" "l r" "u u"/1fr 1fr;gap:10px 2px;justify-items:center}.platz{display:grid;justify-items:center;gap:1px;line-height:1.2;font-size:calc(15px*var(--f))}.platz>svg{width:46px;border-radius:50%}.platz span{display:flex}.platz span svg{width:21px;display:block;margin:0 -3px}.platz:is(.oben,.unten){grid-template:"a c" "b c"/auto auto;column-gap:12px;align-items:center}.platz:is(.oben,.unten) span{grid-area:c}.platz.unten span svg{width:36px;margin:0 1px}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t"><div id="dlg-i"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
